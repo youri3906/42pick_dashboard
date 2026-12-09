@@ -1,7 +1,14 @@
 <!doctype html>
 <html lang="ko">
 <head>
-  
+  <script>
+    const cleanUrl = new URL(window.location.href);
+
+    if (cleanUrl.searchParams.has('utm_source')) {
+        cleanUrl.searchParams.delete('utm_source');
+        window.history.replaceState(null, '', cleanUrl);
+    }
+</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#fff0f7">
